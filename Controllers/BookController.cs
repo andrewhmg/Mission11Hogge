@@ -63,5 +63,57 @@ namespace Mission11Hogge.Controllers
 
             return Ok(categories);
         }
+
+        [HttpPost]
+        public IActionResult AddBook([FromBody] Book book)
+        {
+            if (book == null)
+                return BadRequest("Book cannot be null");
+
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            _context.Books.Add(book);
+            _context.SaveChanges();
+
+            return CreatedAtAction(nameof(GetBooks), new { bookID = book.BookID }, book);
+        }
+
+        [HttpPut("{id}")]
+        public IActionResult UpdateBook(int id, [FromBody] Book book)
+        {
+            if (book == null)
+                return BadRequest("Book cannot be null");
+
+            var existingBook = _context.Books.Find(id);
+            if (existingBook == null)
+                return NotFound($"Book with ID {id} not found");
+
+            existingBook.Title = book.Title;
+            existingBook.Author = book.Author;
+            existingBook.Publisher = book.Publisher;
+            existingBook.ISBN = book.ISBN;
+            existingBook.Classification = book.Classification;
+            existingBook.Category = book.Category;
+            existingBook.PageCount = book.PageCount;
+            existingBook.Price = book.Price;
+
+            _context.SaveChanges();
+
+            return Ok(existingBook);
+        }
+
+        [HttpDelete("{id}")]
+        public IActionResult DeleteBook(int id)
+        {
+            var book = _context.Books.Find(id);
+            if (book == null)
+                return NotFound($"Book with ID {id} not found");
+
+            _context.Books.Remove(book);
+            _context.SaveChanges();
+
+            return NoContent();
+        }
     }
 }

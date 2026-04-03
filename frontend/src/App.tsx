@@ -1,7 +1,8 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import BookList from './BookList';
 import Cart from './Cart';
+import AdminBooks from './AdminBooks';
 import { CartProvider } from './CartContext';
 
 function App() {
@@ -15,12 +16,18 @@ function App() {
                 <h1 className="display-5 fw-bold mb-1">Hilton Books</h1>
                 <p className="lead mb-0">Hilton Online Bookstore Manager - Andrew Hogge</p>
               </div>
+              <nav>
+                <Link to="/" className="btn btn-outline-light me-2">Books</Link>
+                <Link to="/cart" className="btn btn-outline-light me-2">Cart</Link>
+                <Link to="/adminbooks" className="btn btn-outline-light">Admin</Link>
+              </nav>
             </div>
           </header>
           <main className="flex-grow-1">
             <Routes>
               <Route path="/" element={<BookList />} />
               <Route path="/cart" element={<Cart />} />
+              <Route path="/adminbooks" element={<AdminBooks />} />
             </Routes>
           </main>
           <footer className="text-center mt-auto p-4 text-muted bg-white border-top mt-5">
