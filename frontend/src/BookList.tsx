@@ -7,6 +7,7 @@ import { useCart } from './CartContext';
 import type { Book } from './types';
 import { Toast, ToastContainer } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from './apiConfig';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 const BookList = () => {
@@ -38,7 +39,7 @@ const BookList = () => {
 
   const fetchCategories = async () => {
     try {
-      const response = await fetch('http://localhost:5164/api/book/categories');
+      const response = await fetch(`${API_BASE_URL}/api/book/categories`);
       if (response.ok) {
         const data = await response.json();
         setCategories(data);
@@ -50,7 +51,7 @@ const BookList = () => {
 
   const fetchBooks = async () => {
     setLoading(true);
-    let url = `http://localhost:5164/api/book?pageNum=${pageNum}&pageSize=${pageSize}`;
+    let url = `${API_BASE_URL}/api/book?pageNum=${pageNum}&pageSize=${pageSize}`;
     if (sortByTitle) url += `&sortByTitle=${sortByTitle}`;
     if (selectedCategory) url += `&category=${encodeURIComponent(selectedCategory)}`;
 

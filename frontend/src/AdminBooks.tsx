@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { Book } from './types';
 import { Toast, ToastContainer, Modal, Button, Form } from 'react-bootstrap';
+import { API_BASE_URL } from './apiConfig';
 
 const AdminBooks = () => {
   const [books, setBooks] = useState<Book[]>([]);
@@ -27,7 +28,7 @@ const AdminBooks = () => {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [bookToDelete, setBookToDelete] = useState<Book | null>(null);
 
-  const API_BASE = 'http://localhost:5164/api/book';
+  const API_BASE = `${API_BASE_URL}/api/book`;
 
   useEffect(() => {
     fetchAllBooks();
