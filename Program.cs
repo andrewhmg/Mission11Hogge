@@ -11,12 +11,12 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<BookstoreContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("BookstoreConnection")));
 
-// Add CORS for React dev server
+// Add CORS for React app (localhost + Azure)
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReactApp", policy =>
     {
-        policy.WithOrigins("http://localhost:3011", "http://127.0.0.1:3011")
+        policy.AllowAnyOrigin()  // Allows Azure Static Web Apps and localhost
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
